@@ -1,0 +1,97 @@
+.system-weather { border: 1px solid var(--glass-border); cursor: pointer; }
+.system-weather:hover { background: var(--glass-button-hover); }
+.system-switcher-button { display: grid; width: 2.45rem; height: 2.45rem; padding: 0; place-items: center; border: 1px solid var(--glass-border); border-radius: 50%; color: var(--muted); background: var(--glass-button); box-shadow: inset 0 1px 1px rgba(255,255,255,.4); backdrop-filter: blur(16px); cursor: pointer; }
+.system-switcher-button:hover { color: var(--ink); background: var(--glass-button-hover); }
+.system-switcher-button svg { width: .9rem; }
+
+.notification-center { position: absolute; z-index: 110; top: 4.6rem; right: 1.6rem; display: flex; width: min(21rem,calc(100vw - 2rem)); flex-direction: column; gap: .5rem; pointer-events: none; }
+.nova-notification { display: grid; padding: .75rem; align-items: center; border-radius: 1rem; grid-template-columns: 2rem 1fr auto; pointer-events: auto; }
+.nova-notification > svg { width: 1rem; color: var(--accent); }
+.nova-notification.tone-success > svg { color: var(--positive); }
+.nova-notification.tone-warning > svg { color: #bd714d; }
+.nova-notification > span { display: flex; flex-direction: column; }
+.nova-notification strong { font-size: .63rem; }
+.nova-notification small { margin-top: .12rem; color: var(--muted); font-size: .5rem; line-height: 1.35; }
+.nova-notification button { display: grid; width: 1.6rem; height: 1.6rem; padding: 0; place-items: center; border: 0; border-radius: .5rem; color: var(--faint); background: transparent; cursor: pointer; }
+.nova-notification button:hover { background: var(--glass-button); }
+.nova-notification button svg { width: .7rem; }
+
+.switcher-layer { position: absolute; z-index: 100; inset: 0; display: grid; padding: 2rem; place-items: center; }
+.switcher-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgba(9,16,31,.28); backdrop-filter: blur(26px) saturate(.8); }
+.app-switcher { position: relative; width: min(52rem,100%); padding: 1.2rem; border-radius: 1.7rem; }
+.app-switcher > *:not(.glass-refraction) { position: relative; z-index: 1; }
+.app-switcher > header { display: flex; padding: 0 .2rem .8rem; align-items: center; justify-content: space-between; }
+.app-switcher > header small { color: var(--faint); font-size: .48rem; }
+.switcher-cards { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .55rem; }
+.switcher-cards button { display: flex; min-height: 10.5rem; padding: .75rem; border: 1px solid var(--glass-border); border-radius: 1.2rem; color: inherit; background: rgba(255,255,255,.075); flex-direction: column; text-align: left; cursor: pointer; }
+.switcher-cards button.is-active { background: linear-gradient(150deg, rgba(var(--accent-rgb),.2), rgba(255,255,255,.08)); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb),.2); }
+.switcher-cards button > span { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border-radius: .85rem; color: var(--accent); background: rgba(var(--accent-rgb),.12); }
+.switcher-cards button svg { width: 1rem; }
+.switcher-cards button > small { margin: auto 0 .35rem; color: var(--faint); font-size: .46rem; }
+.switcher-cards button strong { font-size: .72rem; }
+.switcher-cards button i { margin-top: .15rem; color: var(--faint); font-size: .46rem; font-style: normal; line-height: 1.35; }
+.switcher-all-apps { display: flex; margin-top: .7rem; padding-top: .7rem; border-top: 1px solid rgba(var(--ink-rgb),.1); justify-content: center; gap: .35rem; }
+.switcher-all-apps button { display: flex; min-width: 4.3rem; padding: .4rem .5rem; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: .7rem; color: var(--muted); background: transparent; flex-direction: column; gap: .2rem; cursor: pointer; font-size: .45rem; }
+.switcher-all-apps button:hover { border-color: var(--glass-border); color: var(--ink); background: var(--glass-button); }
+.switcher-all-apps svg { width: .8rem; }
+
+@media (max-width: 1100px) {
+  .expanded-app { width: 100%; }
+  .app-two-column { grid-template-columns: minmax(0,1.1fr) minmax(16rem,.9fr); }
+  .room-workspace { grid-template-columns: minmax(16rem,.8fr) 1.2fr; }
+  .weather-metrics span { min-width: 5.6rem; }
+  .energy-detail-grid { grid-template-columns: 1fr 1fr .75fr .75fr; }
+}
+
+@media (max-width: 960px) {
+  .expanded-app { padding: 1.15rem; }
+  .nova-app-content { padding-top: .7rem; }
+  .app-two-column { grid-template-columns: minmax(0,1fr) 16rem; }
+  .room-temperature-list button { padding: .55rem; }
+  .room-workspace { grid-template-columns: .78fr 1.22fr; }
+  .room-device-grid article { padding: .75rem; }
+  .music-stage { padding-right: .5rem; grid-template-columns: .75fr 1fr; gap: 1rem; }
+  .weather-metrics { gap: .3rem; }
+  .weather-metrics span { min-width: auto; padding: .55rem; }
+  .hourly-forecast { gap: .25rem; }
+  .energy-detail-grid { grid-template-columns: 1fr 1fr; }
+  .renewable-card { display: none; }
+  .automation-list article { grid-template-columns: auto 1.8rem 1fr auto; gap: .4rem; }
+  .automation-list article > div p { display: none; }
+  .switcher-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .switcher-cards button:nth-child(5) { display: none; }
+}
+
+@media (max-height: 800px) {
+  .app-overlay-layer { padding: 1rem; }
+  .expanded-app { height: 100%; }
+  .nova-app-content { padding-top: .55rem; }
+  .app-side-panel { padding: .75rem; }
+  .app-side-panel > header h3 { margin-bottom: .65rem; font-size: 1.35rem; }
+  .climate-stage .expanded-dial { width: min(17rem,42vh); }
+  .room-temperature-list { gap: .32rem; }
+  .room-temperature-list button { padding: .48rem; }
+  .room-visual h3 { font-size: 3.2rem; }
+  .music-stage .album-art-large { width: min(100%,17rem); }
+  .expanded-player-controls { margin: .8rem 0; }
+  .weather-hero { padding: .65rem 1rem; }
+  .weather-hero > div:first-child > strong { font-size: 4.2rem; }
+  .weather-hero .weather-glyph { width: 3rem; height: 3rem; }
+  .hourly-forecast article { padding: .4rem .2rem; }
+  .energy-detail-grid > article { padding: .6rem; }
+  .security-stage .security-orbit { width: min(15rem,36vh); }
+  .camera-grid > span { min-height: 4rem; }
+  .automation-list-panel > header { min-height: 3.7rem; }
+  .automation-list { height: calc(100% - 3.7rem); }
+  .automation-list article { padding: .55rem; }
+}
+
+@media (max-height: 690px) {
+  .expanded-app-icon { width: 2.3rem; height: 2.3rem; border-radius: .8rem; }
+  .expanded-header { min-height: 2.6rem; }
+  .climate-stage .expanded-dial { width: min(14.5rem,35vh); }
+  .music-stage .album-art-large { width: min(100%,14rem); }
+  .weather-lower-grid { grid-template-columns: 1fr; }
+  .daily-forecast { display: none; }
+  .energy-summary h3 { font-size: 3rem; }
+}

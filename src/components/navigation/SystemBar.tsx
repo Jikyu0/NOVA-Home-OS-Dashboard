@@ -1,4 +1,4 @@
-import { Home, LayoutGrid, MapPin, Zap } from "lucide-react";
+import { Home, Layers3, LayoutGrid, MapPin, Zap } from "lucide-react";
 import { GlassSurface } from "@/components/glass/glass";
 import { NovaLogo } from "@/components/navigation/NovaLogo";
 import { WeatherGlyph } from "@/components/navigation/WeatherGlyph";
@@ -22,6 +22,7 @@ export function SystemBar({
 }: SystemBarProps) {
   const activeApp = useNovaUiStore((state) => state.activeApp);
   const setActiveApp = useNovaUiStore((state) => state.setActiveApp);
+  const toggleSwitcher = useNovaUiStore((state) => state.toggleSwitcher);
   const timeLabel = new Intl.DateTimeFormat("en-US", {
     hour: "2-digit",
     minute: "2-digit",
@@ -62,7 +63,8 @@ export function SystemBar({
       </div>
 
       <div className="system-right">
-        <GlassSurface className="system-weather">
+        <button type="button" className="glass-surface glass-base system-weather" onClick={() => setActiveApp("weather")} aria-label={`Open weather, ${weather ? `${Math.round(weather.temperature)} degrees and ${weather.condition}` : "currently loading"}`}>
+          <span className="glass-refraction" aria-hidden="true" />
           <div
             className="location-reading"
             title={
@@ -82,11 +84,13 @@ export function SystemBar({
             <WeatherGlyph code={weather?.weatherCode ?? null} isNight={isNight} />
             <span>{weather ? `${Math.round(weather.temperature)}°` : "--°"}</span>
           </div>
-        </GlassSurface>
+        </button>
 
         <GlassSurface className="system-time" aria-label={`Current time ${timeLabel}`}>
           {timeLabel}
         </GlassSurface>
+
+        <button type="button" className="system-switcher-button" onClick={() => toggleSwitcher()} aria-label="Open recent applications" title="App Switcher"><Layers3 aria-hidden="true" /></button>
 
         <button type="button" className="avatar-button" aria-label="Open Juliana's profile">
           <span>JC</span>

@@ -1,4 +1,5 @@
 import type {
+  DailyWeather,
   HourlyWeather,
   NovaLocation,
   NovaWeather,
@@ -15,6 +16,30 @@ interface OpenMeteoCurrent {
 interface OpenMeteoDaily {
   sunrise: number[];
   sunset: number[];
+  time: number[];
+  weather_code: number[];
+  temperature_2m_max: number[];
+  temperature_2m_min: number[];
+  precipitation_probability_max: number[];
+}
+
+function normalizeDaily(daily: OpenMeteoDaily): DailyWeather[] {
+  const count = Math.min(
+    daily.time.length,
+    daily.weather_code.length,
+    daily.temperature_2m_max.length,
+    daily.temperature_2m_min.length,
+    daily.precipitation_probability_max.length,
+    5,
+  );
+
+  return Array.from({ length: count }, (_, index) => ({
+    date: new Date(daily.time[index] * 1000),
+    weatherCode: daily.weather_code[index],
+    temperatureMax: daily.temperature_2m_max[index],
+    temperatureMin: daily.temperature_2m_min[index],
+    precipitationProbability: daily.precipitation_probability_max[index],
+  }));
 }
 
 interface OpenMeteoHourly {
@@ -85,6 +110,7 @@ function normalizeWeather(payload: OpenMeteoResponse): NovaWeather {
     sunset: new Date(sunset * 1000),
     timezone: payload.timezone,
     hourly: normalizeHourly(payload.hourly),
+    daily: normalizeDaily(payload.daily),
   };
 }
 
@@ -99,13 +125,16 @@ export async function fetchNovaWeather(
     "current",
     "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code",
   );
-  url.searchParams.set("daily", "sunrise,sunset");
+  url.searchParams.set(
+    "daily",
+    "sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+  );
   url.searchParams.set(
     "hourly",
     "temperature_2m,weather_code,precipitation_probability",
   );
   url.searchParams.set("forecast_hours", "8");
-  url.searchParams.set("forecast_days", "1");
+  url.searchParams.set("forecast_days", "5");
   url.searchParams.set("timezone", "auto");
   url.searchParams.set("timeformat", "unixtime");
 
@@ -116,4 +145,3 @@ export async function fetchNovaWeather(
 
   return normalizeWeather((await response.json()) as OpenMeteoResponse);
 }
-

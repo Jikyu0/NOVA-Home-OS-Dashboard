@@ -3,6 +3,7 @@ import { Wind } from "lucide-react";
 import { GlassCard } from "@/components/glass/glass";
 import { useNovaUiStore } from "@/store/useNovaUiStore";
 import { useSmartHomeStore } from "@/store/useSmartHomeStore";
+import { getComfortLabel } from "@/utils/climate";
 
 export function ClimateWidget() {
   const climate = useSmartHomeStore((state) => state.climate);
@@ -27,7 +28,7 @@ export function ClimateWidget() {
               <motion.strong key={climate.targetTemperature} initial={{ scale: 0.9 }} animate={{ scale: 1 }}>
                 {climate.targetTemperature}°
               </motion.strong>
-              <small>Comfort</small>
+              <small>{getComfortLabel(climate.targetTemperature)}</small>
             </span>
           </span>
         </span>
@@ -36,4 +37,3 @@ export function ClimateWidget() {
     </GlassCard>
   );
 }
-

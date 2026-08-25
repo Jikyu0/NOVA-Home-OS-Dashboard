@@ -3,11 +3,12 @@ import { ArrowUp, Sparkles, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { GlassButton } from "@/components/glass/glass";
 import {
-  ASSISTANT_SUGGESTIONS,
+  getAssistantSuggestions,
   runAssistantCommand,
   type AssistantResult,
 } from "@/features/assistant/assistantCommands";
 import { useSmartHomeStore } from "@/store/useSmartHomeStore";
+import { useNotificationStore } from "@/store/useNotificationStore";
 
 export function NovaAssistant() {
   const [open, setOpen] = useState(false);
@@ -17,10 +18,19 @@ export function NovaAssistant() {
   const setBrightness = useSmartHomeStore((state) => state.setBrightness);
   const setBlinds = useSmartHomeStore((state) => state.setBlinds);
   const setTemperature = useSmartHomeStore((state) => state.setTemperature);
+  const lockAllDoors = useSmartHomeStore((state) => state.lockAllDoors);
+  const setSecurityMode = useSmartHomeStore((state) => state.setSecurityMode);
+  const toggleMusic = useSmartHomeStore((state) => state.toggleMusic);
+  const activeScene = useSmartHomeStore((state) => state.activeScene);
+  const allSecure = useSmartHomeStore((state) => state.security.allSecure);
+  const notify = useNotificationStore((state) => state.notify);
+  const suggestions = getAssistantSuggestions(activeScene, allSecure);
 
   const submitCommand = (command: string) => {
     if (!command.trim()) return;
-    setResult(runAssistantCommand(command, { activateScene, setBrightness, setBlinds, setTemperature }));
+    const nextResult = runAssistantCommand(command, { activateScene, setBrightness, setBlinds, setTemperature, lockAllDoors, setSecurityMode, toggleMusic });
+    setResult(nextResult);
+    notify({ title: "NOVA Assistant", message: nextResult.message, tone: nextResult.tone });
     setInput("");
   };
 
@@ -52,7 +62,7 @@ export function NovaAssistant() {
               {result && <div className="assistant-result">{result.details.map((detail) => <span key={detail}>{detail}</span>)}</div>}
             </div>
             <div className="assistant-suggestions">
-              {ASSISTANT_SUGGESTIONS.map((suggestion) => (
+              {suggestions.map((suggestion) => (
                 <button type="button" key={suggestion} onClick={() => submitCommand(suggestion)}>{suggestion}</button>
               ))}
             </div>
@@ -84,4 +94,3 @@ export function NovaAssistant() {
     </div>
   );
 }
-

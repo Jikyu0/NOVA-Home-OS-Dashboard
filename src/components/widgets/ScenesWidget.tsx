@@ -2,6 +2,7 @@ import { Coffee, Film, MoonStar, Sunrise } from "lucide-react";
 import { motion } from "motion/react";
 import { useSmartHomeStore } from "@/store/useSmartHomeStore";
 import type { SceneId } from "@/types/nova";
+import { useNotificationStore } from "@/store/useNotificationStore";
 
 const SCENES = [
   { id: "morning", label: "Morning", detail: "Bright start", Icon: Sunrise },
@@ -13,6 +14,7 @@ const SCENES = [
 export function ScenesWidget() {
   const activeScene = useSmartHomeStore((state) => state.activeScene);
   const activateScene = useSmartHomeStore((state) => state.activateScene);
+  const notify = useNotificationStore((state) => state.notify);
 
   return (
     <section className="scenes-widget" aria-labelledby="scenes-title">
@@ -28,7 +30,10 @@ export function ScenesWidget() {
               type="button"
               key={id}
               className={`scene-button glass-surface glass-base ${active ? "is-active" : ""}`}
-              onClick={() => activateScene(id)}
+              onClick={() => {
+                activateScene(id);
+                notify({ title: `${label} scene`, message: "Lights, blinds, and climate synchronized.", tone: "success" });
+              }}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               aria-pressed={active}
@@ -43,4 +48,3 @@ export function ScenesWidget() {
     </section>
   );
 }
-
