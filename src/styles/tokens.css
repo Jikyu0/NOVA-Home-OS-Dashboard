@@ -1,0 +1,199 @@
+:root {
+  font-family: Inter, "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #d7e0e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #172333;
+  --ink-rgb: 23, 35, 51;
+  --muted: rgba(23, 35, 51, 0.66);
+  --faint: rgba(23, 35, 51, 0.48);
+  --accent: #426a92;
+  --accent-rgb: 66, 106, 146;
+  --positive: #317b62;
+  --glass-top: rgba(255, 255, 255, 0.39);
+  --glass-bottom: rgba(240, 246, 250, 0.2);
+  --glass-top-elevated: rgba(255, 255, 255, 0.52);
+  --glass-bottom-elevated: rgba(235, 244, 251, 0.25);
+  --glass-overlay: rgba(241, 247, 250, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-button: rgba(255, 255, 255, 0.3);
+  --glass-button-hover: rgba(255, 255, 255, 0.5);
+  --environment-tint: rgba(212, 229, 240, 0.12);
+  --environment-glow: rgba(164, 199, 222, 0.24);
+  --environment-wash-top: rgba(245, 249, 250, 0.18);
+  --environment-wash-bottom: rgba(29, 47, 61, 0.16);
+  --shadow-color: 30, 43, 58;
+}
+
+[data-environment="morning"] {
+  --accent: #9b684f;
+  --accent-rgb: 155, 104, 79;
+  --environment-tint: rgba(255, 218, 194, 0.17);
+  --environment-glow: rgba(255, 211, 174, 0.3);
+  --glass-bottom: rgba(255, 240, 228, 0.2);
+  --glass-bottom-elevated: rgba(255, 234, 216, 0.27);
+}
+
+[data-environment="day"] {
+  --accent: #396c83;
+  --accent-rgb: 57, 108, 131;
+  --environment-tint: rgba(208, 237, 241, 0.12);
+  --environment-glow: rgba(169, 224, 215, 0.22);
+}
+
+[data-environment="sunset"] {
+  --accent: #9a5861;
+  --accent-rgb: 154, 88, 97;
+  --environment-tint: rgba(244, 177, 161, 0.18);
+  --environment-glow: rgba(216, 166, 218, 0.26);
+  --glass-bottom: rgba(255, 222, 215, 0.2);
+  --glass-bottom-elevated: rgba(248, 215, 226, 0.26);
+}
+
+[data-environment="rain"] {
+  --accent: #5e668d;
+  --accent-rgb: 94, 102, 141;
+  --environment-tint: rgba(168, 187, 215, 0.2);
+  --environment-glow: rgba(190, 182, 224, 0.24);
+  --glass-top: rgba(239, 246, 251, 0.4);
+  --glass-bottom: rgba(205, 219, 235, 0.22);
+}
+
+[data-environment="night"] {
+  --ink: #f4f3fb;
+  --ink-rgb: 244, 243, 251;
+  --muted: rgba(239, 239, 250, 0.72);
+  --faint: rgba(235, 235, 250, 0.52);
+  --accent: #b9b5ff;
+  --accent-rgb: 185, 181, 255;
+  --positive: #8ddcbd;
+  --glass-top: rgba(54, 59, 87, 0.42);
+  --glass-bottom: rgba(17, 29, 59, 0.27);
+  --glass-top-elevated: rgba(69, 70, 106, 0.5);
+  --glass-bottom-elevated: rgba(25, 34, 72, 0.36);
+  --glass-overlay: rgba(18, 24, 52, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.28);
+  --glass-button: rgba(255, 255, 255, 0.08);
+  --glass-button-hover: rgba(255, 255, 255, 0.14);
+  --environment-tint: rgba(39, 47, 100, 0.2);
+  --environment-glow: rgba(97, 83, 196, 0.25);
+  --environment-wash-top: rgba(20, 28, 58, 0.1);
+  --environment-wash-bottom: rgba(6, 12, 33, 0.38);
+  --shadow-color: 2, 7, 24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.92);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.nova-root {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink);
+  background: #cdd8e1;
+  transition: color 1.4s ease;
+}
+
+.nova-os-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 1440px);
+  height: min(100%, 900px);
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.environment-backdrop,
+.environment-image,
+.environment-wash,
+.environment-vignette,
+.environment-grain {
+  position: absolute;
+  inset: 0;
+}
+
+.environment-backdrop {
+  z-index: 0;
+  overflow: hidden;
+  background: #cdd8e1;
+}
+
+.environment-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.92) contrast(0.96);
+}
+
+.environment-wash {
+  background:
+    radial-gradient(circle at 50% 40%, transparent 0 25%, var(--environment-tint) 72%),
+    linear-gradient(180deg, var(--environment-wash-top), transparent 42%, var(--environment-wash-bottom));
+}
+
+.environment-vignette {
+  box-shadow: inset 0 0 130px rgba(11, 21, 32, 0.23);
+}
+
+.environment-grain {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.62'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.eyebrow,
+.date-label {
+  color: var(--faint);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+svg {
+  stroke-width: 1.8;
+}
+
