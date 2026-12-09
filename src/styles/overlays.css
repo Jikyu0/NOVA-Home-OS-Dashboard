@@ -527,6 +527,8 @@
 .assistant-orb i { position: absolute; width: 2rem; height: 2rem; border-radius: 50%; background: rgba(var(--accent-rgb), 0.25); filter: blur(9px); }
 
 .assistant-panel {
+  /* Keep replies readable over the widgets behind the panel. */
+  --glass-overlay: var(--glass-overlay-strong);
   width: min(26rem, calc(100vw - 2rem));
   margin-bottom: 0.8rem;
   padding: 1.15rem;

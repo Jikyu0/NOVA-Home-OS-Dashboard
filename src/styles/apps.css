@@ -47,6 +47,7 @@
 .room-device-grid article header span { display: flex; align-items: center; gap: .35rem; }
 .room-device-grid article header svg { width: .85rem; color: var(--accent); }
 .room-device-grid article header button { display: grid; width: 1.75rem; height: 1.75rem; padding: 0; place-items: center; border: 1px solid var(--glass-border); border-radius: .6rem; color: var(--accent); background: var(--glass-button); cursor: pointer; }
+.room-device-grid article header .room-stepper { display: flex; gap: .3rem; }
 .room-device-grid article strong { margin: auto 0 .45rem; font-size: 2rem; font-weight: 430; letter-spacing: -.06em; }
 .room-device-grid article p { margin: -.2rem 0 0; color: var(--faint); font-size: .58rem; }
 

@@ -11,6 +11,8 @@ import { NovaNotificationCenter } from "@/components/os/NovaNotificationCenter";
 import { NovaAssistant } from "@/features/assistant/NovaAssistant";
 import { ApplicationOverlay } from "@/features/home/ApplicationOverlay";
 import { HomeDashboard } from "@/features/home/HomeDashboard";
+import { useWakeLock } from "@/features/kiosk/useWakeLock";
+import { useHomeSimulation } from "@/features/simulation/useHomeSimulation";
 import { useCurrentTime } from "@/hooks/useCurrentTime";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useWeather } from "@/hooks/useWeather";
@@ -21,6 +23,8 @@ export default function App() {
   const time = useCurrentTime();
   const { location, status: locationStatus } = useGeolocation();
   const weather = useWeather(location);
+  useHomeSimulation(weather.data);
+  useWakeLock();
   const activeApp = useNovaUiStore((state) => state.activeApp);
   const setActiveApp = useNovaUiStore((state) => state.setActiveApp);
   const toggleSwitcher = useNovaUiStore((state) => state.toggleSwitcher);

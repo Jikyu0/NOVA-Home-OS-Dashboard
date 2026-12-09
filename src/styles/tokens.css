@@ -17,6 +17,8 @@
   --glass-top-elevated: rgba(255, 255, 255, 0.52);
   --glass-bottom-elevated: rgba(235, 244, 251, 0.25);
   --glass-overlay: rgba(241, 247, 250, 0.66);
+  /* Denser glass for panels that float over other content and carry text. */
+  --glass-overlay-strong: rgba(241, 247, 250, 0.9);
   --glass-border: rgba(255, 255, 255, 0.58);
   --glass-highlight: rgba(255, 255, 255, 0.72);
   --glass-button: rgba(255, 255, 255, 0.3);
@@ -75,6 +77,7 @@
   --glass-top-elevated: rgba(69, 70, 106, 0.5);
   --glass-bottom-elevated: rgba(25, 34, 72, 0.36);
   --glass-overlay: rgba(18, 24, 52, 0.76);
+  --glass-overlay-strong: rgba(18, 24, 52, 0.92);
   --glass-border: rgba(255, 255, 255, 0.18);
   --glass-highlight: rgba(255, 255, 255, 0.28);
   --glass-button: rgba(255, 255, 255, 0.08);

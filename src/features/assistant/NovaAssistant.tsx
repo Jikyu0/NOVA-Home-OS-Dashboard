@@ -7,6 +7,9 @@ import {
   runAssistantCommand,
   type AssistantResult,
 } from "@/features/assistant/assistantCommands";
+import { computePowerBreakdown } from "@/features/energy/energyModel";
+import { useEnergyStore } from "@/features/energy/useEnergyStore";
+import { getSecuritySummary } from "@/features/security/securitySummary";
 import { useSmartHomeStore } from "@/store/useSmartHomeStore";
 import { useNotificationStore } from "@/store/useNotificationStore";
 
@@ -14,21 +17,26 @@ export function NovaAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [result, setResult] = useState<AssistantResult | null>(null);
-  const activateScene = useSmartHomeStore((state) => state.activateScene);
-  const setBrightness = useSmartHomeStore((state) => state.setBrightness);
-  const setBlinds = useSmartHomeStore((state) => state.setBlinds);
-  const setTemperature = useSmartHomeStore((state) => state.setTemperature);
-  const lockAllDoors = useSmartHomeStore((state) => state.lockAllDoors);
-  const setSecurityMode = useSmartHomeStore((state) => state.setSecurityMode);
-  const toggleMusic = useSmartHomeStore((state) => state.toggleMusic);
   const activeScene = useSmartHomeStore((state) => state.activeScene);
-  const allSecure = useSmartHomeStore((state) => state.security.allSecure);
+  const allSecure = useSmartHomeStore((state) => getSecuritySummary(state.security).allSecure);
   const notify = useNotificationStore((state) => state.notify);
-  const suggestions = getAssistantSuggestions(activeScene, allSecure);
+  // Skip quick actions that the current reply already lists as examples.
+  const suggestions = getAssistantSuggestions(activeScene, allSecure).filter(
+    (suggestion) => !result?.details.includes(suggestion),
+  );
 
   const submitCommand = (command: string) => {
     if (!command.trim()) return;
-    const nextResult = runAssistantCommand(command, { activateScene, setBrightness, setBlinds, setTemperature, lockAllDoors, setSecurityMode, toggleMusic });
+    const nextResult = runAssistantCommand(command, {
+      actions: useSmartHomeStore.getState(),
+      read: () => {
+        const home = useSmartHomeStore.getState();
+        return {
+          home,
+          energy: { todayKwh: useEnergyStore.getState().ledger.todayKwh, watts: computePowerBreakdown(home, home.outsideTemperature).total },
+        };
+      },
+    });
     setResult(nextResult);
     notify({ title: "NOVA Assistant", message: nextResult.message, tone: nextResult.tone });
     setInput("");
@@ -72,7 +80,7 @@ export function NovaAssistant() {
                 id="nova-command"
                 value={input}
                 onChange={(event) => setInput(event.currentTarget.value)}
-                placeholder="Adjust lights, climate, blinds, or a scene…"
+                placeholder="Try “set lights to 40%” or “movie mode”…"
                 autoComplete="off"
               />
               <button type="submit" aria-label="Send command"><ArrowUp /></button>

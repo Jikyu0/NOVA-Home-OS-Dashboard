@@ -1,0 +1,110 @@
+/* Touch & kiosk ergonomics for a wall-mounted tablet. */
+
+html,
+body {
+  /* No pull-to-refresh, rubber-banding or scroll chaining out of panels. */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nova-root {
+  overscroll-behavior: contain;
+}
+
+/* Controls are pressed, not read: no accidental text selection or callouts. */
+button,
+[role="button"],
+input[type="range"],
+label,
+.glass-card,
+.system-bar {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+input[type="text"],
+input:not([type]),
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (pointer: coarse) {
+  /*
+   * Grow every compact control's hit area to at least 44 x 44 px without
+   * changing the visual layout: an invisible pseudo-element extends the target.
+   */
+  .glass-button,
+  .play-button,
+  .avatar-button,
+  .system-switcher-button,
+  .automation-toggle,
+  .nova-notification button,
+  .room-device-grid article header button,
+  .door-list button,
+  .volume-row button,
+  .assistant-panel form button {
+    isolation: isolate;
+  }
+
+  .glass-button,
+  .play-button,
+  .avatar-button,
+  .system-switcher-button,
+  .automation-toggle,
+  .nova-notification button,
+  .room-device-grid article header button,
+  .door-list button,
+  .volume-row button {
+    position: relative;
+  }
+
+  .glass-button::before,
+  .play-button::before,
+  .avatar-button::before,
+  .system-switcher-button::before,
+  .automation-toggle::before,
+  .nova-notification button::before,
+  .room-device-grid article header button::before,
+  .door-list button::before,
+  .volume-row button::before,
+  .assistant-panel form button::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  /* Sliders: a 44 px tall touch band around the same thin visual track. */
+  .nova-range {
+    height: 2.75rem;
+    margin-top: calc(0.18rem - 1.24rem);
+    margin-bottom: -1.24rem;
+    background-position: center;
+    background-size: 100% 0.27rem;
+    background-repeat: no-repeat;
+    background-color: transparent;
+  }
+
+  .nova-range::-webkit-slider-thumb {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .nova-range::-moz-range-thumb {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+/* Hover-only flourishes are cosmetic; keep them off touch screens so states don't stick. */
+@media (hover: none) {
+  .living-widget:hover > img {
+    transform: none;
+  }
+}

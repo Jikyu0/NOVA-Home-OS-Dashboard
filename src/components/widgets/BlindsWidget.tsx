@@ -2,10 +2,10 @@ import { motion } from "motion/react";
 import { PanelTopOpen } from "lucide-react";
 import { GlassCard } from "@/components/glass/glass";
 import { RangeControl } from "@/components/controls/RangeControl";
-import { useSmartHomeStore } from "@/store/useSmartHomeStore";
+import { selectLivingRoomBlinds, useSmartHomeStore } from "@/store/useSmartHomeStore";
 
 export function BlindsWidget() {
-  const openPercent = useSmartHomeStore((state) => state.blinds.openPercent);
+  const openPercent = useSmartHomeStore(selectLivingRoomBlinds).openPercent;
   const setBlinds = useSmartHomeStore((state) => state.setBlinds);
 
   return (
@@ -20,7 +20,7 @@ export function BlindsWidget() {
           {openPercent}%
         </motion.strong>
       </div>
-      <RangeControl label="Living Room blinds openness" value={openPercent} onChange={setBlinds} />
+      <RangeControl label="Living Room blinds openness" value={openPercent} onChange={(value) => setBlinds(value, "living-room")} />
     </GlassCard>
   );
 }

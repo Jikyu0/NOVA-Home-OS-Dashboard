@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Camera, Check, LockKeyhole, ShieldCheck, UnlockKeyhole, X } from "lucide-react";
+import { Camera, Check, LockKeyhole, ShieldAlert, ShieldCheck, ShieldOff, UnlockKeyhole, X } from "lucide-react";
 import { useState } from "react";
 import { GlassButton } from "@/components/glass/glass";
+import { getSecuritySummary } from "@/features/security/securitySummary";
 import { useNotificationStore } from "@/store/useNotificationStore";
 import { useSmartHomeStore } from "@/store/useSmartHomeStore";
 import type { DoorId, SecurityMode } from "@/types/nova";
@@ -18,7 +19,20 @@ export function SecurityApp() {
   const setSecurityMode = useSmartHomeStore((state) => state.setSecurityMode);
   const setDoorLocked = useSmartHomeStore((state) => state.setDoorLocked);
   const lockAllDoors = useSmartHomeStore((state) => state.lockAllDoors);
+  const disarmSecurity = useSmartHomeStore((state) => state.disarmSecurity);
+  const armSecurity = useSmartHomeStore((state) => state.armSecurity);
   const notify = useNotificationStore((state) => state.notify);
+  const summary = getSecuritySummary(security);
+  const ShieldIcon = summary.allSecure ? ShieldCheck : ShieldAlert;
+  const toggleAlarm = () => {
+    if (security.armed) {
+      disarmSecurity();
+      notify({ title: "Alarm disarmed", message: "Motion and entry sensors are paused.", tone: "warning" });
+    } else {
+      armSecurity();
+      notify({ title: "Alarm armed", message: `Armed in ${security.mode} mode.`, tone: "success" });
+    }
+  };
 
   const confirmUnlock = () => {
     if (!pendingUnlock) return;
@@ -31,9 +45,9 @@ export function SecurityApp() {
   return (
     <div className="security-app app-two-column">
       <section className="security-stage">
-        <div className={`security-orbit ${security.allSecure ? "is-secure" : "needs-attention"}`}><ShieldCheck /><strong>{security.allSecure ? "All secure" : "Check entry points"}</strong><span>{security.lockedDoors} of 4 doors locked</span></div>
-        <div className="security-modes" aria-label="Security mode">{MODES.map((mode) => <GlassButton key={mode} active={security.mode === mode} onClick={() => { setSecurityMode(mode); notify({ title: `${mode[0].toUpperCase()}${mode.slice(1)} mode`, message: "Security profile updated.", tone: "success" }); }}>{mode}</GlassButton>)}</div>
-        {!security.allSecure && <button type="button" className="primary-action" onClick={() => { lockAllDoors(); notify({ title: "Home secured", message: "All four doors are now locked.", tone: "success" }); }}><LockKeyhole /> Lock all doors</button>}
+        <div className={`security-orbit ${summary.allSecure ? "is-secure" : "needs-attention"}`}><ShieldIcon aria-hidden="true" /><strong>{summary.headline}</strong><span>{summary.alarmLabel} · {summary.lockedDoors} of {summary.totalDoors} doors locked</span></div>
+        <div className="security-modes" aria-label="Security mode">{MODES.map((mode) => <GlassButton key={mode} active={security.armed && security.mode === mode} aria-pressed={security.armed && security.mode === mode} onClick={() => { setSecurityMode(mode); notify({ title: `${mode[0].toUpperCase()}${mode.slice(1)} mode`, message: "Alarm armed with this profile.", tone: "success" }); }}>{mode}</GlassButton>)}<GlassButton onClick={toggleAlarm}>{security.armed ? <><ShieldOff aria-hidden="true" /> Disarm</> : <><ShieldCheck aria-hidden="true" /> Arm</>}</GlassButton></div>
+        {summary.unlockedDoors.length > 0 && <button type="button" className="primary-action" onClick={() => { lockAllDoors(); notify({ title: "Home secured", message: "All four doors are now locked.", tone: "success" }); }}><LockKeyhole /> Lock all doors</button>}
       </section>
       <aside className="app-side-panel security-side">
         <header><span className="eyebrow">Entry points</span><h3>Every threshold, visible.</h3></header>

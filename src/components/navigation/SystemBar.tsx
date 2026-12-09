@@ -2,6 +2,8 @@ import { Home, Layers3, LayoutGrid, MapPin, Zap } from "lucide-react";
 import { GlassSurface } from "@/components/glass/glass";
 import { NovaLogo } from "@/components/navigation/NovaLogo";
 import { WeatherGlyph } from "@/components/navigation/WeatherGlyph";
+import { USER_PROFILE } from "@/features/profile/userProfile";
+import { getInitials } from "@/utils/initials";
 import { useNovaUiStore } from "@/store/useNovaUiStore";
 import type { NovaLocation, NovaWeather } from "@/types/nova";
 
@@ -92,8 +94,8 @@ export function SystemBar({
 
         <button type="button" className="system-switcher-button" onClick={() => toggleSwitcher()} aria-label="Open recent applications" title="App Switcher"><Layers3 aria-hidden="true" /></button>
 
-        <button type="button" className="avatar-button" aria-label="Open Juliana's profile">
-          <span>JC</span>
+        <button type="button" className="avatar-button" aria-label={`Open ${USER_PROFILE.firstName}'s profile`}>
+          <span>{getInitials(USER_PROFILE.fullName)}</span>
         </button>
       </div>
     </header>

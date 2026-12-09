@@ -3,12 +3,17 @@ import { Clock3, MapPin, Pencil, Play, Plus, Sparkles, Sun, Trash2, X } from "lu
 import { useState, type FormEvent } from "react";
 import { GlassButton } from "@/components/glass/glass";
 import { executeAutomation } from "@/features/automations/automationRuntime";
+import { describeSchedule } from "@/features/automations/automationScheduler";
 import { useAutomationStore } from "@/features/automations/useAutomationStore";
 import { useNotificationStore } from "@/store/useNotificationStore";
 import { useSmartHomeStore } from "@/store/useSmartHomeStore";
 import type { AutomationActionType, AutomationTriggerType, NovaAutomation } from "@/types/nova";
 
 const TRIGGER_ICONS: Record<AutomationTriggerType, typeof Clock3> = { time: Clock3, sunset: Sun, arrival: MapPin, departure: MapPin };
+
+function formatLastRun(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+}
 
 function newAutomation(): NovaAutomation {
   return { id: crypto.randomUUID(), name: "New automation", enabled: true, trigger: { type: "time", value: "08:00" }, action: { type: "scene", value: "relax" }, lastRun: null };
@@ -57,7 +62,7 @@ export function AutomationsApp() {
   const run = (automation: NovaAutomation) => {
     const message = executeAutomation(automation, useSmartHomeStore.getState());
     markRun(automation.id);
-    notify({ title: "Automation complete", message, tone: "success" });
+    notify({ title: automation.name, message, tone: "success" });
   };
 
   return (
@@ -69,13 +74,13 @@ export function AutomationsApp() {
             <article key={automation.id} className={automation.enabled ? "is-enabled" : undefined}>
               <button type="button" className="automation-toggle" aria-label={`${automation.enabled ? "Disable" : "Enable"} ${automation.name}`} aria-pressed={automation.enabled} onClick={() => toggleAutomation(automation.id)}><i /></button>
               <span className="automation-icon"><TriggerIcon /></span>
-              <div><strong>{automation.name}</strong><small>{automation.trigger.type} · {automation.trigger.value}</small><p>{automation.action.type} → {automation.action.value}</p></div>
+              <div><strong>{automation.name}</strong><small>{describeSchedule(automation.trigger)}{automation.lastRun ? ` · Last run ${formatLastRun(automation.lastRun)}` : ""}</small><p>{automation.action.type} → {automation.action.value}</p></div>
               <span className="automation-actions"><GlassButton onClick={() => run(automation)} aria-label={`Run ${automation.name} now`}><Play /></GlassButton><GlassButton onClick={() => setEditing(automation)} aria-label={`Edit ${automation.name}`}><Pencil /></GlassButton><GlassButton onClick={() => { deleteAutomation(automation.id); notify({ title: "Automation removed", message: `${automation.name} was deleted.`, tone: "info" }); }} aria-label={`Delete ${automation.name}`}><Trash2 /></GlassButton></span>
             </article>
           ); })}
         </div>
       </section>
-      <AnimatePresence mode="wait">{editing ? <AutomationEditor key={editing.id} automation={editing} onCancel={() => setEditing(null)} onSave={(automation) => { saveAutomation(automation); setEditing(null); notify({ title: "Automation saved", message: `${automation.name} is ready.`, tone: "success" }); }} /> : <aside className="automation-insight"><Sparkles /><span className="eyebrow">Ambient orchestration</span><h3>{automations.filter((item) => item.enabled).length} routines are listening.</h3><p>Run a routine now, or create a deterministic trigger and action. Everything stays on this device.</p></aside>}</AnimatePresence>
+      <AnimatePresence mode="wait">{editing ? <AutomationEditor key={editing.id} automation={editing} onCancel={() => setEditing(null)} onSave={(automation) => { saveAutomation(automation); setEditing(null); notify({ title: "Automation saved", message: `${automation.name} is ready.`, tone: "success" }); }} /> : <aside className="automation-insight"><Sparkles /><span className="eyebrow">Ambient orchestration</span><h3>{automations.filter((item) => item.enabled).length} routines are listening.</h3><p>Timed and sunset routines run on their own while NOVA is open, through the same controls you use. Everything stays on this device.</p></aside>}</AnimatePresence>
     </div>
   );
 }

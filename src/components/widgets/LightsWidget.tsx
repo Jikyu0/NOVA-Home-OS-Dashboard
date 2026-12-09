@@ -2,10 +2,10 @@ import { motion } from "motion/react";
 import { Lightbulb, Power } from "lucide-react";
 import { GlassButton, GlassCard } from "@/components/glass/glass";
 import { RangeControl } from "@/components/controls/RangeControl";
-import { useSmartHomeStore } from "@/store/useSmartHomeStore";
+import { selectLivingRoomLights, useSmartHomeStore } from "@/store/useSmartHomeStore";
 
 export function LightsWidget() {
-  const lights = useSmartHomeStore((state) => state.lights);
+  const lights = useSmartHomeStore(selectLivingRoomLights);
   const setBrightness = useSmartHomeStore((state) => state.setBrightness);
   const setLightsPower = useSmartHomeStore((state) => state.setLightsPower);
 
@@ -16,7 +16,7 @@ export function LightsWidget() {
         <GlassButton
           className="power-button"
           active={lights.isOn}
-          onClick={() => setLightsPower(!lights.isOn)}
+          onClick={() => setLightsPower(!lights.isOn, "living-room")}
           aria-label={`Turn lights ${lights.isOn ? "off" : "on"}`}
         >
           <Power aria-hidden="true" />
@@ -28,7 +28,7 @@ export function LightsWidget() {
           {lights.brightness}%
         </motion.strong>
       </div>
-      <RangeControl label="Living Room light brightness" value={lights.brightness} onChange={setBrightness} />
+      <RangeControl label="Living Room light brightness" value={lights.brightness} onChange={(value) => setBrightness(value, "living-room")} />
     </GlassCard>
   );
 }

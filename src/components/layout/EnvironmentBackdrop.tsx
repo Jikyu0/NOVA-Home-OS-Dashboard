@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
-import morningImage from "@/assets/environments/nova-morning.png";
-import dayImage from "@/assets/environments/nova-day.png";
-import sunsetImage from "@/assets/environments/nova-sunset.png";
-import nightImage from "@/assets/environments/nova-night.png";
-import rainImage from "@/assets/environments/nova-rain.png";
+import morningImage from "@/assets/environments/nova-morning.webp";
+import dayImage from "@/assets/environments/nova-day.webp";
+import sunsetImage from "@/assets/environments/nova-sunset.webp";
+import nightImage from "@/assets/environments/nova-night.webp";
+import rainImage from "@/assets/environments/nova-rain.webp";
 import type { NovaEnvironment } from "@/types/nova";
 
 export const ENVIRONMENT_IMAGES: Record<NovaEnvironment, string> = {

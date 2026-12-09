@@ -1,6 +1,8 @@
 import { ChevronRight, Lightbulb, SlidersHorizontal, Wind } from "lucide-react";
 import { GlassCard } from "@/components/glass/glass";
+import { formatActiveDevices, useRoomDeviceStatus } from "@/features/rooms/useRoomDeviceStatus";
 import { useNovaUiStore } from "@/store/useNovaUiStore";
+import { selectLivingRoomLights, useSmartHomeStore } from "@/store/useSmartHomeStore";
 import type { NovaEnvironment, NovaWeather } from "@/types/nova";
 
 interface LivingRoomWidgetProps {
@@ -15,6 +17,9 @@ export function LivingRoomWidget({
   weather,
 }: LivingRoomWidgetProps) {
   const setActiveApp = useNovaUiStore((state) => state.setActiveApp);
+  const lights = useSmartHomeStore(selectLivingRoomLights);
+  const target = useSmartHomeStore((state) => state.climate.roomTargets["living-room"]);
+  const status = useRoomDeviceStatus("living-room");
 
   return (
     <GlassCard elevation="elevated" className="widget living-widget" layoutId="nova-app-rooms">
@@ -34,13 +39,13 @@ export function LivingRoomWidget({
         </span>
         <span className="living-copy">
           <strong>Living Room</strong>
-          <span>6 devices active</span>
+          <span>{formatActiveDevices(status)}</span>
         </span>
       </button>
 
       <div className="living-devices" aria-label="Living Room quick status">
-        <span><Lightbulb aria-hidden="true" /> Main light</span>
-        <span><Wind aria-hidden="true" /> {weather ? `${Math.round(weather.temperature)}°` : "Comfort"}</span>
+        <span><Lightbulb aria-hidden="true" /> {lights.isOn ? `Light ${lights.brightness}%` : "Light off"}</span>
+        <span><Wind aria-hidden="true" /> {target}°{weather ? ` · ${Math.round(weather.temperature)}° out` : ""}</span>
         <span><SlidersHorizontal aria-hidden="true" /> {environment}</span>
       </div>
     </GlassCard>

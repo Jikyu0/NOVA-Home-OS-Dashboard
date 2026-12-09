@@ -6,7 +6,7 @@ export function useNovaAudio(track: NovaTrack) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const music = useSmartHomeStore((state) => state.music);
   const setMusicProgress = useSmartHomeStore((state) => state.setMusicProgress);
-  const nextTrack = useSmartHomeStore((state) => state.nextTrack);
+  const nextTrack = useSmartHomeStore((state) => state.autoAdvanceTrack);
 
   useEffect(() => {
     if (!track.audioSrc) return;

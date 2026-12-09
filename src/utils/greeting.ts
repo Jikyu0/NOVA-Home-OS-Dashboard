@@ -1,3 +1,4 @@
+import { USER_PROFILE } from "@/features/profile/userProfile";
 import type { NovaEnvironment } from "@/types/nova";
 
 interface GreetingCopy {
@@ -16,7 +17,7 @@ const ENVIRONMENT_MESSAGES: Record<NovaEnvironment, string> = {
 export function getGreetingCopy(
   date: Date,
   environment: NovaEnvironment,
-  name = "Juliana",
+  name = USER_PROFILE.firstName,
 ): GreetingCopy {
   const hour = date.getHours();
   const period =
